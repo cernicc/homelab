@@ -7,7 +7,7 @@ x-logging: &logging
     max-file: "3"
 
 x-ts-sidecar: &ts-sidecar
-  image: tailscale/tailscale:v1.104.7
+  image: tailscale/tailscale:v1.106.3
   restart: unless-stopped
   cap_add:
     - NET_ADMIN
@@ -99,7 +99,7 @@ services:
   # so plain HTTP :4000 never reaches the tailnet; the sidecar below is the
   # one way in from there.
   agentgateway:
-    image: cr.agentgateway.dev/agentgateway:v1.7.0
+    image: cr.agentgateway.dev/agentgateway:v1.8.1
     restart: unless-stopped
     command: ["-f", "/config/config.yaml"]
     # The image's own user (65532) can't write agentgateway-data: a new volume
@@ -213,7 +213,7 @@ services:
   # the data in place on start. If that fails, drop the volume -- LibreChat
   # re-indexes from MongoDB on start.
   meilisearch:
-    image: getmeili/meilisearch:v1.58.0
+    image: getmeili/meilisearch:v1.59.0
     restart: unless-stopped
     environment:
       MEILI_MASTER_KEY: ${LIBRECHAT_MEILI_MASTER_KEY:?set in ~/homelab/.env}
