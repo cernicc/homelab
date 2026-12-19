@@ -7,7 +7,7 @@ x-logging: &logging
     max-file: "3"
 
 x-ts-sidecar: &ts-sidecar
-  image: tailscale/tailscale:v1.106.3
+  image: tailscale/tailscale:v1.106.6
   restart: unless-stopped
   cap_add:
     - NET_ADMIN
@@ -199,7 +199,7 @@ services:
   # Only on `librechat-db`, never on the tailnet or `ai`; --noauth is safe
   # because nothing but LibreChat can reach it.
   mongodb:
-    image: mongo:9.0.8
+    image: mongo:9.0.9
     restart: unless-stopped
     command: mongod --noauth
     networks:
@@ -213,7 +213,7 @@ services:
   # the data in place on start. If that fails, drop the volume -- LibreChat
   # re-indexes from MongoDB on start.
   meilisearch:
-    image: getmeili/meilisearch:v1.59.0
+    image: getmeili/meilisearch:v1.60.2
     restart: unless-stopped
     environment:
       MEILI_MASTER_KEY: ${LIBRECHAT_MEILI_MASTER_KEY:?set in ~/homelab/.env}

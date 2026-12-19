@@ -6,7 +6,7 @@ x-logging: &logging
 
 services:
   grafana:
-    image: grafana/grafana:13.3.2
+    image: grafana/grafana:13.4.0
     restart: unless-stopped
     environment:
       - GF_PATHS_PROVISIONING=/etc/grafana/provisioning
@@ -32,7 +32,7 @@ services:
     logging: *logging
 
   alloy:
-    image: grafana/alloy:v1.22.0
+    image: grafana/alloy:v1.23.0
     restart: unless-stopped
     command: run --server.http.listen-addr=0.0.0.0:12345 /etc/alloy/config.alloy
     # Talks to podman only through socket-proxy below, never the socket itself.

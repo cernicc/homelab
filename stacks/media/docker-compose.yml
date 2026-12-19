@@ -12,7 +12,7 @@ x-media-env: &media-env
   TZ: Europe/Ljubljana
 
 x-ts-sidecar: &ts-sidecar
-  image: tailscale/tailscale:v1.106.3
+  image: tailscale/tailscale:v1.106.6
   restart: unless-stopped
   cap_add:
     - NET_ADMIN
@@ -68,7 +68,7 @@ services:
           - jellyfin
 
   jellyfin:
-    image: lscr.io/linuxserver/jellyfin:12.4ubu2604-ls62
+    image: lscr.io/linuxserver/jellyfin:12.4ubu2604-ls64
     restart: unless-stopped
     network_mode: service:jellyfin-ts
     environment:
@@ -337,7 +337,7 @@ services:
           - bazarr
 
   bazarr:
-    image: lscr.io/linuxserver/bazarr:1.6.2
+    image: lscr.io/linuxserver/bazarr:1.6.3
     restart: unless-stopped
     network_mode: service:bazarr-ts
     environment:
@@ -420,7 +420,7 @@ services:
   # the files. Bookdrop is unused (no volume), since books only arrive via
   # Shelfmark.
   grimmory:
-    image: ghcr.io/grimmory-tools/grimmory:v3.5.1
+    image: ghcr.io/grimmory-tools/grimmory:v3.6.0
     restart: unless-stopped
     network_mode: service:grimmory-ts
     environment:
@@ -451,7 +451,7 @@ services:
   # Only on the internal `grimmory-db` network: unreachable from the `media`
   # network, and no route to the internet.
   grimmory-db:
-    image: lscr.io/linuxserver/mariadb:11.8.10-r0-ls243
+    image: lscr.io/linuxserver/mariadb:11.8.10-r0-ls245
     restart: unless-stopped
     environment:
       <<: *media-env
