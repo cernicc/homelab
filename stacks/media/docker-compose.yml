@@ -346,7 +346,10 @@ services:
       data-init:
         condition: service_completed_successfully
     volumes:
-      - bazarr-config:/config
+      # :z relabels the volume to the shared s0 label on every start. Files
+      # Bazarr creates get the container's private MCS label, which a recreated
+      # container can't read (this broke the OpenSubtitles login cache).
+      - bazarr-config:/config:z
       - data:/data
     logging: *logging
 
